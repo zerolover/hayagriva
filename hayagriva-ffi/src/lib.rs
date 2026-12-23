@@ -88,6 +88,21 @@ pub extern "C" fn hayagriva_set_style(
 }
 
 #[unsafe(no_mangle)]
+pub extern "C" fn hayagriva_set_csl(
+    ctx: *mut HayagrivaCtx,
+    csl_xml: *const c_char,
+    out_error: *mut *mut c_char,
+) -> bool {
+    let result = (|| {
+        let ctx = unsafe { ctx.as_mut() }.ok_or("null context")?;
+        let csl_xml = unsafe { cstr_to_str(csl_xml) }?;
+        ctx.set_csl(csl_xml)?;
+        Ok(true)
+    })();
+    guard(out_error, false, result)
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn hayagriva_set_locale(
     ctx: *mut HayagrivaCtx,
     locale: *const c_char,

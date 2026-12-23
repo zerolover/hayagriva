@@ -224,6 +224,17 @@ impl HayagrivaCtx {
         Ok(())
     }
 
+    pub fn set_csl(&mut self, csl_xml: &str) -> Result<(), String> {
+        let style = IndependentStyle::from_xml(csl_xml)
+            .map_err(|err| format!("CSL parse error: {err}"))?;
+        if style.settings.class != StyleClass::InText {
+            return Err("custom CSL style must use class=\"in-text\"".to_string());
+        }
+        let id = style.info.id.clone();
+        self.style = Some((id, style));
+        Ok(())
+    }
+
     pub fn set_locale(&mut self, locale: Option<&str>) -> Result<(), String> {
         let Some(code) = locale else {
             self.locale = None;

@@ -51,6 +51,10 @@ bool hayagriva_set_bib(HayagrivaCtx* ctx, const char* bib_str, char** out_error)
  * hayagriva_list_styles's "key" field. */
 bool hayagriva_set_style(HayagrivaCtx* ctx, const char* style_name, char** out_error);
 
+/* Parse `csl_xml` (an independent in-text CSL XML style) and replace the
+ * context's active style. */
+bool hayagriva_set_csl(HayagrivaCtx* ctx, const char* csl_xml, char** out_error);
+
 /* Select an embedded locale, e.g. "en-US" or "zh-CN". Pass NULL to fall
  * back to the style's own default locale. */
 bool hayagriva_set_locale(HayagrivaCtx* ctx, const char* locale, char** out_error);
